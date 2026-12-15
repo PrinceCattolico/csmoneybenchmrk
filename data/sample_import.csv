@@ -1,0 +1,4 @@
+role_title,role_family,seniority,city_id,base_salary_local,bonus_local,equity_annual_local,currency,work_mode,recorded_year
+Python ETL Developer,data_engineering,junior,northampton-uk,36000,2000,0,GBP,remote,2026
+FastAPI Backend Engineer,software_engineering,mid,manchester-uk,58000,4000,2000,GBP,hybrid,2026
+Staff Data Engineer,data_engineering,staff,london-uk,128000,15000,25000,GBP,hybrid,2026

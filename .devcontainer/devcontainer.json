@@ -1,0 +1,20 @@
+{
+  "name": "Salary-Bench-API (FastAPI + SQL)",
+  "image": "mcr.microsoft.com/devcontainers/python:3.12",
+  "postCreateCommand": "pip install -r requirements.txt && python -m salary_bench seed",
+  "forwardPorts": [8000],
+  "portsAttributes": {
+    "8000": {
+      "label": "Salary-Bench-API + Swagger /docs",
+      "onAutoForward": "openBrowser"
+    }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "alexcvzz.vscode-sqlite"
+      ]
+    }
+  }
+}

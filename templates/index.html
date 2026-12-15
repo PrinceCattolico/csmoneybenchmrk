@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light" />
+  <title>Salary-Bench-API</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter+Tight:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="/">05 / SALARY-BENCH-API</a>
+      <nav class="nav-links">
+        <a href="/">Dashboard</a>
+        <a href="/docs" target="_blank" rel="noopener">Swagger /docs &rarr;</a>
+        <a href="/api/v1/cities/purchasing-power" target="_blank" rel="noopener">JSON API</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <h1>Salary-Bench-API</h1>
+        <p class="subtitle">Tech compensation ETL, SQL <code>PERCENT_RANK()</code> benchmarks, and COL purchasing-power offer comparator.</p>
+      </div>
+      <div class="actions">
+        <a class="btn btn-primary" href="/docs" target="_blank" rel="noopener">Open Swagger /docs &rarr;</a>
+        {% if stats.total_records == 0 %}
+        <form method="post" action="/seed">
+          <button type="submit" class="btn btn-secondary">Load Sample Dataset</button>
+        </form>
+        {% endif %}
+      </div>
+    </section>
+
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <span class="kpi-label">Benchmark Records</span>
+        <strong class="kpi-value">{{ stats.total_records }}</strong>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Tracked Cities</span>
+        <strong class="kpi-value">{{ stats.total_cities }}</strong>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Avg COL-Adjusted USD</span>
+        <strong class="kpi-value">${{ "{:,.0f}".format(stats.avg_col_usd) }}</strong>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">ETL Runs Logged</span>
+        <strong class="kpi-value">{{ stats.etl_runs }}</strong>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>Side-by-Side Offer Comparator</h2>
+        <span class="mono-muted">POST /api/v1/compare</span>
+      </div>
+      <form method="get" action="/" class="cmp-form">
+        <label>Offer A City
+          <select name="city_a">
+            {% for c in cities %}
+            <option value="{{ c.city_id }}" {% if cmp.city_a == c.city_id %}selected{% endif %}>{{ c.city_name }} ({{ c.currency }})</option>
+            {% endfor %}
+          </select>
+        </label>
+        <label>Offer A Gross
+          <input type="number" step="1000" name="salary_a" value="{{ cmp.salary_a|int }}" />
+        </label>
+        <label>Offer B City
+          <select name="city_b">
+            {% for c in cities %}
+            <option value="{{ c.city_id }}" {% if cmp.city_b == c.city_id %}selected{% endif %}>{{ c.city_name }} ({{ c.currency }})</option>
+            {% endfor %}
+          </select>
+        </label>
+        <label>Offer B Gross
+          <input type="number" step="1000" name="salary_b" value="{{ cmp.salary_b|int }}" />
+        </label>
+        <button type="submit" class="btn btn-primary">Compare</button>
+      </form>
+
+      {% if comparison %}
+      <table>
+        <thead>
+          <tr>
+            <th>Rank</th>
+            <th>Offer</th>
+            <th>City</th>
+            <th>Gross Local</th>
+            <th>USD Equiv</th>
+            <th>COL Index</th>
+            <th>COL-Adjusted USD</th>
+            <th>Est. Post-Rent USD</th>
+            <th>Market Pctl</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for r in comparison %}
+          <tr>
+            <td class="mono {% if r.purchasing_power_rank == 1 %}signal{% endif %}">#{{ r.purchasing_power_rank }}</td>
+            <td><strong>{{ r.label }}</strong></td>
+            <td>{{ r.city_name }} ({{ r.country_code }})</td>
+            <td class="mono">{{ r.currency }} {{ "{:,.0f}".format(r.total_comp_local) }}</td>
+            <td class="mono">${{ "{:,.0f}".format(r.total_comp_usd) }}</td>
+            <td class="mono muted">{{ r.col_index }}</td>
+            <td class="mono"><strong>${{ "{:,.0f}".format(r.col_adjusted_usd) }}</strong></td>
+            <td class="mono">${{ "{:,.0f}".format(r.post_rent_savings_usd) }}</td>
+            <td class="mono">P{{ "%.0f"|format(r.market_percentile) }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% endif %}
+    </section>
+
+    <div class="two-col">
+      <section class="card">
+        <h2>City Purchasing Power (<code>DENSE_RANK()</code>)</h2>
+        <table>
+          <thead>
+            <tr><th>Rank</th><th>City</th><th>COL</th><th>Raw USD</th><th>COL-Adj USD</th></tr>
+          </thead>
+          <tbody>
+            {% for c in city_ranks[:8] %}
+            <tr>
+              <td class="mono {% if c.purchasing_power_rank <= 3 %}signal{% endif %}">#{{ c.purchasing_power_rank }}</td>
+              <td><strong>{{ c.city_name }}</strong> <span class="muted">{{ c.country_code }}</span></td>
+              <td class="mono muted">{{ c.col_index }}</td>
+              <td class="mono">${{ "{:,.0f}".format(c.avg_raw_usd) }}</td>
+              <td class="mono"><strong>${{ "{:,.0f}".format(c.avg_col_adjusted_usd) }}</strong></td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </section>
+
+      <section class="card">
+        <h2>Role Family &amp; Seniority Bands</h2>
+        <table>
+          <thead>
+            <tr><th>Role Family</th><th>Level</th><th>N</th><th>Avg USD</th><th>COL-Adj</th></tr>
+          </thead>
+          <tbody>
+            {% for r in role_summary %}
+            <tr>
+              <td><strong>{{ r.role_family.replace('_', ' ')|title }}</strong></td>
+              <td class="mono">{{ r.seniority }}</td>
+              <td class="mono muted">{{ r.sample_count }}</td>
+              <td class="mono">${{ "{:,.0f}".format(r.avg_usd) }}</td>
+              <td class="mono">${{ "{:,.0f}".format(r.avg_col_adjusted_usd) }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </section>
+    </div>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>Normalized Benchmarks (<code>v_salary_normalized</code>)</h2>
+        <span class="mono-muted">GET /api/v1/benchmarks</span>
+      </div>
+      <table>
+        <thead>
+          <tr><th>Role</th><th>Level</th><th>City</th><th>Mode</th><th>Local</th><th>USD</th><th>COL-Adj</th><th>Pctl</th><th>Quartile</th></tr>
+        </thead>
+        <tbody>
+          {% for b in benchmarks[:12] %}
+          <tr>
+            <td><strong>{{ b.role_title }}</strong></td>
+            <td class="mono">{{ b.seniority }}</td>
+            <td>{{ b.city_name }} ({{ b.country_code }})</td>
+            <td class="mono muted">{{ b.work_mode }}</td>
+            <td class="mono">{{ b.currency }} {{ "{:,.0f}".format(b.total_comp_local) }}</td>
+            <td class="mono">${{ "{:,.0f}".format(b.total_comp_usd) }}</td>
+            <td class="mono"><strong>${{ "{:,.0f}".format(b.col_adjusted_usd) }}</strong></td>
+            <td class="mono">P{{ "%.0f"|format(b.role_percentile) }}</td>
+            <td class="mono {% if b.comp_quartile == 4 %}signal{% endif %}">Q{{ b.comp_quartile }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>SQL Analytics (<code>sql/analytics.sql</code>)</h2>
+      {% for name, sql in sql_queries.items() %}
+      <details class="sql-box">
+        <summary>{{ name }}</summary>
+        <pre><code>{{ sql }}</code></pre>
+      </details>
+      {% endfor %}
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <span>Salary-Bench-API &middot; FastAPI + SQLite / PostgreSQL</span>
+    <span>github.com/PrinceCattolico/Salary-Bench-API</span>
+  </footer>
+</body>
+</html>
