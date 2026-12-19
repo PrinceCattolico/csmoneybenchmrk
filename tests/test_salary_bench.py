@@ -1,4 +1,4 @@
-"""Unit and FastAPI endpoint tests for Salary-Bench-API."""
+"""Unit and FastAPI endpoint tests for csmoneybenchmrk."""
 
 from __future__ import annotations
 

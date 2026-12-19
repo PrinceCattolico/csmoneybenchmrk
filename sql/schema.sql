@@ -1,4 +1,4 @@
--- Salary-Bench-API Relational Schema (SQLite / PostgreSQL compatible)
+-- csmoneybenchmrk Relational Schema (SQLite / PostgreSQL compatible)
 PRAGMA foreign_keys = ON;
 
 CREATE TABLE IF NOT EXISTS exchange_rates (

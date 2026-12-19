@@ -1,11 +1,11 @@
 {
-  "name": "Salary-Bench-API (FastAPI + SQL)",
+  "name": "csmoneybenchmrk (FastAPI + SQL)",
   "image": "mcr.microsoft.com/devcontainers/python:3.12",
   "postCreateCommand": "pip install -r requirements.txt && python -m salary_bench seed",
   "forwardPorts": [8000],
   "portsAttributes": {
     "8000": {
-      "label": "Salary-Bench-API + Swagger /docs",
+      "label": "csmoneybenchmrk + Swagger /docs",
       "onAutoForward": "openBrowser"
     }
   },

@@ -1,4 +1,4 @@
-"""Command-line interface for Salary-Bench-API."""
+"""Command-line interface for csmoneybenchmrk."""
 
 from __future__ import annotations
 
@@ -160,7 +160,7 @@ def cmd_serve(args: argparse.Namespace) -> int:
         host = args.host
     if args.port:
         port = args.port
-    print(f"Starting Salary-Bench-API on http://{host}:{port} (Swagger docs: http://{host}:{port}/docs)")
+    print(f"Starting csmoneybenchmrk on http://{host}:{port} (Swagger docs: http://{host}:{port}/docs)")
     uvicorn.run("salary_bench.api:app", host=host, port=port, reload=args.reload)
     return 0
 

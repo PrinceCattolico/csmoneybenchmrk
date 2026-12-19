@@ -1,4 +1,4 @@
--- Reusable SQL Analytics Queries for Salary-Bench-API
+-- Reusable SQL Analytics Queries for csmoneybenchmrk
 
 -- [query: role_percentile_summary]
 -- Computes sample size, min, avg, max, and COL-adjusted avg compensation per role & seniority

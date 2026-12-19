@@ -1,15 +1,15 @@
-# Salary-Bench-API
+# csmoneybenchmrk
 
-[![Tests](https://github.com/PrinceCattolico/Salary-Bench-API/actions/workflows/tests.yml/badge.svg)](https://github.com/PrinceCattolico/Salary-Bench-API/actions/workflows/tests.yml)
+[![Tests](https://github.com/PrinceCattolico/csmoneybenchmrk/actions/workflows/tests.yml/badge.svg)](https://github.com/PrinceCattolico/csmoneybenchmrk/actions/workflows/tests.yml)
 ![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
 ![SQLite / PostgreSQL](https://img.shields.io/badge/SQL-SQLite%20%7C%20PostgreSQL-003B57?logo=sqlite&logoColor=white)
 ![License: MIT](https://img.shields.io/badge/License-MIT-111111)
-[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/PrinceCattolico/Salary-Bench-API)
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/PrinceCattolico/csmoneybenchmrk)
 
 A Python, FastAPI, and SQL compensation warehouse that ingests tech salary CSVs, computes `PERCENT_RANK()`, `NTILE(4)`, and cost-of-living purchasing-power rankings in SQL, and compares job offers side by side through REST endpoints and Swagger `/docs`.
 
-![Salary-Bench-API Dashboard](docs/dashboard.png)
+![csmoneybenchmrk Dashboard](docs/dashboard.png)
 
 ## What It Does
 
@@ -21,8 +21,8 @@ A Python, FastAPI, and SQL compensation warehouse that ingests tech salary CSVs,
 ## Quick Start
 
 ```bash
-git clone https://github.com/PrinceCattolico/Salary-Bench-API.git
-cd Salary-Bench-API
+git clone https://github.com/PrinceCattolico/csmoneybenchmrk.git
+cd csmoneybenchmrk
 
 python -m venv .venv
 # Windows (PowerShell):

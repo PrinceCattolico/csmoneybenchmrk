@@ -1,4 +1,4 @@
-"""Environment configuration loader for Salary-Bench-API."""
+"""Environment configuration loader for csmoneybenchmrk."""
 
 from __future__ import annotations
 

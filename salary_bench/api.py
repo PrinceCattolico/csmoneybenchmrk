@@ -1,4 +1,4 @@
-"""FastAPI REST API + Printed Spec Sheet dashboard for Salary-Bench-API."""
+"""FastAPI REST API + Printed Spec Sheet dashboard for csmoneybenchmrk."""
 
 from __future__ import annotations
 
@@ -55,7 +55,7 @@ class SalaryRecordCreate(BaseModel):
 
 def create_app(db_path: str | Path | None = None) -> FastAPI:
     application = FastAPI(
-        title="Salary-Bench-API",
+        title="csmoneybenchmrk",
         version="1.0.0",
         description="Tech Salary & Cost-of-Living Benchmark ETL, SQL Percentile Analytics, and Offer Comparator API.",
     )
