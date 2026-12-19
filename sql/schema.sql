@@ -1,4 +1,3 @@
--- csmoneybenchmrk Relational Schema (SQLite / PostgreSQL compatible)
 PRAGMA foreign_keys = ON;
 
 CREATE TABLE IF NOT EXISTS exchange_rates (
@@ -12,7 +11,7 @@ CREATE TABLE IF NOT EXISTS cities (
     city_name               TEXT NOT NULL,
     country_code            TEXT NOT NULL,
     currency                TEXT NOT NULL,
-    col_index               REAL NOT NULL CHECK (col_index > 0), -- 100.0 = NYC baseline
+    col_index               REAL NOT NULL CHECK (col_index > 0),
     avg_1br_rent_monthly    REAL NOT NULL CHECK (avg_1br_rent_monthly >= 0),
     effective_tax_rate_mid  REAL NOT NULL CHECK (effective_tax_rate_mid >= 0 AND effective_tax_rate_mid < 1),
     FOREIGN KEY (currency) REFERENCES exchange_rates(currency)
@@ -50,7 +49,6 @@ CREATE TABLE IF NOT EXISTS etl_runs (
 CREATE INDEX IF NOT EXISTS idx_salary_role ON salary_records(role_family, seniority);
 CREATE INDEX IF NOT EXISTS idx_salary_city ON salary_records(city_id, work_mode);
 
--- View: Currency-normalized compensation with COL purchasing power, PERCENT_RANK(), and NTILE(4)
 CREATE VIEW IF NOT EXISTS v_salary_normalized AS
 WITH base_calc AS (
     SELECT

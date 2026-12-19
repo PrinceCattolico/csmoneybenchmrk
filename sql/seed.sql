@@ -1,5 +1,3 @@
--- Sample UK, US, and EU tech salary & cost-of-living benchmark dataset
-
 INSERT OR IGNORE INTO exchange_rates (currency, usd_rate) VALUES
 ('USD', 1.00),
 ('GBP', 1.27),
@@ -23,7 +21,7 @@ INSERT OR IGNORE INTO salary_records (
     fingerprint, role_title, role_family, seniority, city_id,
     base_salary_local, bonus_local, equity_annual_local, currency, work_mode, source_name, recorded_year
 ) VALUES
--- Junior roles
+
 ('seed-01', 'Junior Python Developer',       'software_engineering', 'junior', 'northampton-uk',  32000,  1500,     0, 'GBP', 'hybrid', 'uk-tech-survey', 2026),
 ('seed-02', 'Graduate Software Engineer',    'software_engineering', 'junior', 'london-uk',       46000,  4000,  2000, 'GBP', 'hybrid', 'uk-tech-survey', 2026),
 ('seed-03', 'Junior Backend Engineer',       'software_engineering', 'junior', 'manchester-uk',   36000,  2000,     0, 'GBP', 'remote', 'uk-tech-survey', 2026),
@@ -42,7 +40,6 @@ INSERT OR IGNORE INTO salary_records (
 ('seed-14', 'SQL Data Analyst',              'data_analytics',       'junior', 'bristol-uk',      33000,  1500,     0, 'GBP', 'remote', 'uk-tech-survey', 2026),
 ('seed-15', 'Associate Data Analyst',        'data_analytics',       'junior', 'austin-us',       76000,  4000,     0, 'USD', 'remote', 'us-comp-bench',  2026),
 
--- Mid-level roles
 ('seed-16', 'Python Backend Developer',      'software_engineering', 'mid',    'northampton-uk',  48000,  3000,     0, 'GBP', 'remote', 'uk-tech-survey', 2026),
 ('seed-17', 'Software Engineer',             'software_engineering', 'mid',    'london-uk',       72000,  7000,  8000, 'GBP', 'hybrid', 'uk-tech-survey', 2026),
 ('seed-18', 'Backend Python Engineer',       'software_engineering', 'mid',    'manchester-uk',   56000,  4000,  2000, 'GBP', 'remote', 'uk-tech-survey', 2026),
@@ -61,7 +58,6 @@ INSERT OR IGNORE INTO salary_records (
 ('seed-29', 'Product Data Analyst',          'data_analytics',       'mid',    'london-uk',       58000,  5000,  2000, 'GBP', 'hybrid', 'uk-tech-survey', 2026),
 ('seed-30', 'Senior-Track BI Analyst',       'data_analytics',       'mid',    'seattle-us',     110000,  9000,  8000, 'USD', 'remote', 'us-comp-bench',  2026),
 
--- Senior roles
 ('seed-31', 'Senior Python Engineer',        'software_engineering', 'senior', 'london-uk',       98000, 12000, 18000, 'GBP', 'hybrid', 'uk-tech-survey', 2026),
 ('seed-32', 'Senior Backend Engineer',       'software_engineering', 'senior', 'edinburgh-uk',    78000,  7000,  6000, 'GBP', 'remote', 'uk-tech-survey', 2026),
 ('seed-33', 'Senior Software Engineer',      'software_engineering', 'senior', 'sf-us',          192000, 24000, 55000, 'USD', 'hybrid', 'us-comp-bench',  2026),

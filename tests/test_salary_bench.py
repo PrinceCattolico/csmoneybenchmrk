@@ -1,5 +1,3 @@
-"""Unit and FastAPI endpoint tests for csmoneybenchmrk."""
-
 from __future__ import annotations
 
 import tempfile
@@ -50,7 +48,6 @@ class TestSalaryBench(unittest.TestCase):
         self.assertEqual(run1["rows_inserted"], 3)
         self.assertEqual(run1["rows_skipped"], 0)
 
-        # Re-importing the exact same CSV should deduplicate cleanly
         run2 = ingest_csv(sample_csv, db_path=self.db_path)
         self.assertEqual(run2["rows_inserted"], 0)
         self.assertEqual(run2["rows_skipped"], 3)
@@ -70,7 +67,6 @@ class TestSalaryBench(unittest.TestCase):
             db_path=self.db_path,
         )
         self.assertEqual(len(ranked), 2)
-        # Northampton COL 52 vs London COL 84: £45k in Northampton has higher real purchasing power than £55k in London
         self.assertEqual(ranked[0]["label"], "Northampton Offer")
         self.assertEqual(ranked[0]["purchasing_power_rank"], 1)
 
@@ -83,7 +79,7 @@ class TestSalaryBench(unittest.TestCase):
 
     def test_fastapi_endpoints(self) -> None:
         try:
-            from fastapi.testclient import TestClient  # type: ignore
+            from fastapi.testclient import TestClient
             from salary_bench.api import create_app
         except ImportError:
             self.skipTest("fastapi/httpx not installed in this environment")

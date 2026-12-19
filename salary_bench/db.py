@@ -1,5 +1,3 @@
-"""SQLite storage, CSV ETL ingestion, offer comparator, and SQL analytics runner."""
-
 from __future__ import annotations
 
 import csv
@@ -84,7 +82,6 @@ def insert_salary_record(
     source_name: str = "api",
     db_path: str | Path | None = None,
 ) -> tuple[int, bool]:
-    """Insert a normalized salary record; returns (record_id, created_bool)."""
     init_db(db_path)
     seniority = str(rec.get("seniority", "mid")).strip().lower()
     if seniority not in VALID_SENIORITIES:
@@ -127,7 +124,6 @@ def insert_salary_record(
 
 
 def ingest_csv(csv_path: str | Path, db_path: str | Path | None = None) -> dict[str, Any]:
-    """Run a validated CSV ETL import into salary_records and log to etl_runs."""
     init_db(db_path)
     path = Path(csv_path)
     if not path.exists():
@@ -249,7 +245,6 @@ def compare_offers(
     seniority: str | None = None,
     db_path: str | Path | None = None,
 ) -> list[dict[str, Any]]:
-    """Compare two or more job offers by net pay, annual rent burden, COL-adjusted USD, and SQL percentile."""
     init_db(db_path)
     evaluated: list[dict[str, Any]] = []
 
@@ -282,7 +277,6 @@ def compare_offers(
             post_rent_local = round(est_net_local - annual_rent_local, 2)
             post_rent_usd = round(post_rent_local * float(city["usd_rate"]), 2)
 
-            # Compute empirical percentile against stored SQL benchmarks
             p_clauses = ["1 = 1"]
             p_params: list[Any] = []
             if role_family:

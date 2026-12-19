@@ -1,5 +1,3 @@
-"""FastAPI REST API + Printed Spec Sheet dashboard for csmoneybenchmrk."""
-
 from __future__ import annotations
 
 from pathlib import Path

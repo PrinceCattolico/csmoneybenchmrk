@@ -1,5 +1,3 @@
-"""Command-line interface for csmoneybenchmrk."""
-
 from __future__ import annotations
 
 import argparse
@@ -153,7 +151,7 @@ def cmd_export(args: argparse.Namespace) -> int:
 
 
 def cmd_serve(args: argparse.Namespace) -> int:
-    import uvicorn  # type: ignore
+    import uvicorn
 
     host, port = get_api_config()
     if args.host:

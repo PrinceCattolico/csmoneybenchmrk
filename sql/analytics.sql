@@ -1,7 +1,5 @@
--- Reusable SQL Analytics Queries for csmoneybenchmrk
-
 -- [query: role_percentile_summary]
--- Computes sample size, min, avg, max, and COL-adjusted avg compensation per role & seniority
+
 SELECT
     role_family,
     seniority,
@@ -21,7 +19,7 @@ ORDER BY role_family ASC,
     END ASC;
 
 -- [query: city_purchasing_power]
--- Ranks cities by real COL-adjusted purchasing power using DENSE_RANK()
+
 SELECT
     city_id,
     city_name,
@@ -37,7 +35,7 @@ GROUP BY city_id, city_name, country_code, col_index
 ORDER BY purchasing_power_rank ASC, avg_col_adjusted_usd DESC;
 
 -- [query: remote_vs_onsite_gap]
--- Compares raw vs COL-adjusted compensation across remote, hybrid, and onsite roles
+
 SELECT
     work_mode,
     COUNT(*) AS records,
@@ -49,7 +47,7 @@ GROUP BY work_mode
 ORDER BY avg_col_adjusted_usd DESC;
 
 -- [query: top_quartile_benchmarks]
--- Lists top-quartile (NTILE(4) = 4) roles ordered by COL-adjusted purchasing power
+
 SELECT
     id,
     role_title,
